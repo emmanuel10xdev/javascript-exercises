@@ -1,13 +1,12 @@
 const palindromes = function (string) {
-  const alphanumerical = 'abcdefghijklmnopqrstuvwxyz0123456789';
-
   const cleanedString = string
     .toLowerCase()
-    .split('')
-    .filter((character) => alphanumerical.includes(character))
-    .join('');
+    .replace(/[^a-z0-9]/g, "");
 
-  const reversedString = cleanedString.split('').reverse().join('');
+  const reversedString = cleanedString
+    .split("")
+    .reverse()
+    .join("");
 
   return cleanedString === reversedString;
 };
