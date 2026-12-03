@@ -1,19 +1,18 @@
-const fibonacci = function(count) {
+const fibonacci = function (number) {
+  if (typeof number !== "number" || !Number.isFinite(number) || number <= 0) {
+    return "OOPS";
+  }
 
-    if (typeof count !== 'number' || count <= 0 || Number.isNaN(count)) {
-        return "OOPS";
-    }
+  let first = 1;
+  let second = 1;
 
-    let firstPrev = 1;
-    let secondPrev = 0;
+  for (let i = 3; i <= number; i++) {
+    let next = first + second;
+    first = second;
+    second = next;
+  }
 
-    for (let i = 2; i <= count; i++) {
-        let current = firstPrev + secondPrev;
-        secondPrev = firstPrev;
-        firstPrev = current;
-    }
-
-    return firstPrev;
+  return number < 3 ? 1 : second;
 };
 
 // Do not edit below this line
