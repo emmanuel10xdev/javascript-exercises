@@ -1,20 +1,18 @@
-const getAge = function (birth, death) {
-  if (!death) {
-    death = new Date().getFullYear();
-  }
-  return death - birth;
-};
 
 const findTheOldest = function (people) {
-  return people.reduce((oldest, currentPerson) => {
-    const oldestAge = getAge(oldest.yearOfBirth, oldest.yearOfDeath);
-    const currentAge = getAge(
-      currentPerson.yearOfBirth,
-      currentPerson.yearOfDeath
-    );
-    return oldestAge < currentAge ? currentPerson : oldest;
+  const currentYear = new Date().getFullYear();
+
+  return people.reduce((oldest, person) => {
+    const oldestDeathYear = oldest.yearOfDeath ?? currentYear;
+    const personDeathYear = person.yearOfDeath ?? currentYear;
+
+    const oldestAge = oldestDeathYear - oldest.yearOfBirth;
+    const personAge = personDeathYear - person.yearOfBirth;
+
+    return personAge > oldestAge ? person : oldest;
   });
 };
+
 
 // Do not edit below this line
 module.exports = findTheOldest;
