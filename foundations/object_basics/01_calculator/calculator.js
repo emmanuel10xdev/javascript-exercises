@@ -1,3 +1,4 @@
+
 const add = function (a, b) {
   return a + b;
 };
@@ -7,24 +8,39 @@ const subtract = function (a, b) {
 };
 
 const sum = function (array) {
-  return array.reduce((total, current) => total + current, 0);
+  let total = 0;
+
+  for (let number of array) {
+    total += number;
+  }
+
+  return total;
 };
 
 const multiply = function (array) {
-  return array.reduce((product, current) => product * current)
-};
+  let total = 1;
 
-const power = function (a, b) {
-  return a ** b;
-};
-
-const factorial = function (n) {
-  let product = 1;
-  for (let i = n; i > 0; i--) {
-    product *= i;
+  for (let number of array) {
+    total *= number;
   }
-  return product;
+
+  return total;
 };
+
+const power = function (base, exponent) {
+  return base ** exponent;
+};
+
+const factorial = function (number) {
+  let result = 1;
+
+  for (let i = number; i > 1; i--) {
+    result *= i;
+  }
+
+  return result;
+};
+
 
 // Do not edit below this line
 module.exports = {
